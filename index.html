@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tort Hesablama</title>
+    <style>
+        img {
+            max-width: 300px;
+            display: block;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tort Sifarişi Hesabatı</h1>
+    
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dadlı Tort">
+
+    <p>Tortun çəkisi (kq):</p>
+    <input type="text" id="metr" placeholder="Kiloqramı daxil edin">
+
+    <p>Tortun növünü seçin:</p>
+    <select id="qiymet">
+        <option value="15">15 AZN - Klassik Biskvit</option>
+        <option value="25">25 AZN - Şokoladlı Premium Tort</option>
+        <option value="40">40 AZN - Meyvəli Tort</option>
+    </select>
+
+    <button class="btn">Hesabla</button>
+    
+    <h2 id="netice"></h2>
+
+    <script>
+        let btn = document.querySelector('.btn');
+        let netice = document.querySelector('#netice');
+        let metr = document.querySelector('#metr');
+        let qiymet = document.querySelector('#qiymet');
+
+        btn.onclick = function () {
+            let cemi = metr.value * qiymet.value;
+            netice.innerHTML = 'Ümumi ödəniləcək məbləğ: ' + cemi + ' AZN';
+        }
+    </script>
+
+</body>
+</html>
